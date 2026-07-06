@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   FilePlus2,
   FileEdit,
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
 
 function Header() {
   return (
