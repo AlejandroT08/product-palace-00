@@ -177,11 +177,19 @@ function Index() {
           title="Review the VPC repository"
           description="Explore the products already uploaded to the VPC dashboard to see what knowledge has been captured across the division."
         >
-          <div className="grid gap-4 sm:grid-cols-1">
+          <div className="grid gap-4 sm:grid-cols-2">
             <ActionCard
               icon={LayoutDashboard}
-              title="Power BI Dashboard"
-              description="View analytics and browse the repository of registered products"
+              title="Power BI Dashboard v2"
+              description="Try the new preview dashboard experience"
+              href="https://id-preview--72512fcc-dda5-460e-885c-e0156b6446f0.lovable.app/v2"
+              primary
+            />
+            <ActionCard
+              icon={LayoutDashboard}
+              title="Current Power BI Dashboard"
+              description="Open the currently published dashboard"
+              href="https://product-palace-00.lovable.app"
             />
           </div>
         </Section>
