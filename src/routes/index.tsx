@@ -1,12 +1,5 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  FilePlus2,
-  FileEdit,
-  LayoutDashboard,
-  MessageSquareHeart,
-  BookOpen,
-  ArrowRight,
-} from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { FilePlus2, FileEdit, LayoutDashboard, MessageSquareHeart, BookOpen } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,12 +21,11 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-
 function Header() {
   return (
     <header className="bg-[#0b2a4a] text-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex items-center gap-3">
           <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10">
             <BookOpen className="h-5 w-5" />
           </div>
@@ -52,7 +44,7 @@ function Header() {
   );
 }
 
-function ActionRow({
+function ActionCard({
   icon: Icon,
   title,
   description,
@@ -66,124 +58,130 @@ function ActionRow({
   return (
     <button
       type="button"
-      className={`group flex w-full items-center gap-4 rounded-xl border p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+      className={`group flex w-full flex-col items-center gap-3 rounded-xl border p-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
         primary
           ? "border-[#0b2a4a] bg-[#0b2a4a] text-white"
           : "border-slate-200 bg-white text-slate-800"
       }`}
     >
       <div
-        className={`grid h-11 w-11 shrink-0 place-items-center rounded-lg ${
+        className={`grid h-12 w-12 place-items-center rounded-lg ${
           primary ? "bg-white/10" : "bg-slate-100"
         }`}
       >
-        <Icon className={`h-5 w-5 ${primary ? "text-white" : "text-[#0b2a4a]"}`} />
+        <Icon className={`h-6 w-6 ${primary ? "text-white" : "text-[#0b2a4a]"}`} />
       </div>
-      <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold sm:text-base">{title}</p>
-        <p className={`text-xs sm:text-sm ${primary ? "text-white/80" : "text-slate-500"}`}>
+      <div className="space-y-1">
+        <p className="text-base font-semibold">{title}</p>
+        <p className={`text-sm ${primary ? "text-white/80" : "text-slate-500"}`}>
           {description}
         </p>
       </div>
-      <ArrowRight
-        className={`h-4 w-4 shrink-0 transition group-hover:translate-x-1 ${
-          primary ? "text-white/80" : "text-slate-400"
-        }`}
-      />
     </button>
   );
 }
 
+function Section({
+  eyebrow,
+  title,
+  description,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="mb-6 max-w-2xl">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#0b2a4a]/70">
+          {eyebrow}
+        </p>
+        <h2 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">{title}</h2>
+        <p className="mt-2 text-sm text-slate-600">{description}</p>
+      </div>
+      {children}
+    </section>
+  );
+}
 
 function Index() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-50">
       <Header />
 
-      <main className="mx-auto max-w-2xl px-6 py-10 sm:py-14">
-        <div className="text-center">
+      {/* Intro / description */}
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-4xl px-6 py-10 text-center">
           <span className="inline-block rounded-full bg-[#0b2a4a]/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0b2a4a]">
             VPC / IDB
           </span>
-          <h2 className="mt-4 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
-            Upload and explore VPC knowledge products
+          <h2 className="mt-4 text-2xl font-bold text-slate-900 sm:text-3xl">
+            A single place to register and explore VPC's non-published knowledge
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-slate-600 sm:text-lg">
-            This tool helps VPC/IDB teams <strong>register</strong> the knowledge products they are producing and <strong>consult</strong> what already exists in the divisional repository — even before it is formally published.
+          <p className="mt-3 text-base text-slate-600">
+            This tool helps VPC/IDB teams keep track of knowledge products that haven't
+            been formally published yet. Use it to <strong>register new products</strong>,{" "}
+            <strong>update existing ones</strong>, and <strong>browse the repository</strong>{" "}
+            of everything already captured across the division.
           </p>
         </div>
+      </section>
 
-        <div className="mt-12 space-y-6">
-          <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex items-center gap-4">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#0b2a4a] text-white">
-                <span className="text-lg font-bold">1</span>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 sm:text-xl">Register knowledge products</h3>
-                <p className="text-sm text-slate-600">
-                  Add a new product to the tracker or update one already registered.
-                </p>
-              </div>
-            </div>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
-              <ActionRow
-                icon={FilePlus2}
-                title="New Knowledge Product"
-                description="Register a new knowledge product"
-                primary
-              />
-              <ActionRow
-                icon={FileEdit}
-                title="Edit Products"
-                description="Update or complete previously registered products"
-              />
-            </div>
-          </section>
+      <main className="mx-auto max-w-6xl space-y-8 px-6 py-10">
+        {/* Section 1: Register products */}
+        <Section
+          eyebrow="Step 1"
+          title="Register knowledge products"
+          description="Add a new knowledge product to the tracker or update the details of one you have already registered."
+        >
+          <div className="grid gap-4 sm:grid-cols-2">
+            <ActionCard
+              icon={FilePlus2}
+              title="New Knowledge Product"
+              description="Register a new knowledge product"
+              primary
+            />
+            <ActionCard
+              icon={FileEdit}
+              title="Edit Products"
+              description="Update or complete previously registered products"
+            />
+          </div>
+        </Section>
 
-          <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
-            <div className="flex items-center gap-4">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#0b2a4a] text-white">
-                <span className="text-lg font-bold">2</span>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 sm:text-xl">Review the VPC repository</h3>
-                <p className="text-sm text-slate-600">
-                  See the products already uploaded and captured across the division.
-                </p>
-              </div>
-            </div>
-            <div className="mt-6">
-              <ActionRow
-                icon={LayoutDashboard}
-                title="Power BI Dashboard"
-                description="View analytics and browse the repository"
-                primary
-              />
-            </div>
-          </section>
-        </div>
+        {/* Section 2: Review */}
+        <Section
+          eyebrow="Step 2"
+          title="Review the VPC repository"
+          description="Explore the products already uploaded to the VPC dashboard to see what knowledge has been captured across the division."
+        >
+          <div className="grid gap-4 sm:grid-cols-1">
+            <ActionCard
+              icon={LayoutDashboard}
+              title="Power BI Dashboard"
+              description="View analytics and browse the repository of registered products"
+            />
+          </div>
+        </Section>
 
         {/* Feedback — de-emphasized */}
-        <div className="mt-10 flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-4 text-sm text-slate-500">
-          <MessageSquareHeart className="h-4 w-4 shrink-0" />
-          <span>Have suggestions?</span>
-          <button type="button" className="font-semibold text-[#0b2a4a] underline underline-offset-4 hover:opacity-80">
+        <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-5 py-4 text-center sm:flex-row sm:text-left">
+          <div className="flex items-center gap-3">
+            <MessageSquareHeart className="h-5 w-5 shrink-0 text-slate-500" />
+            <p className="text-sm text-slate-600">
+              Have suggestions to improve this tool? We'd love to hear from you.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="text-sm font-semibold text-[#0b2a4a] underline underline-offset-4 hover:opacity-80"
+          >
             Share feedback
           </button>
-        </div>
-
-        {/* Cross-link to other proposal */}
-        <div className="mt-6 text-center">
-          <Link
-            to="/v1"
-            className="text-sm font-medium text-[#0b2a4a] underline underline-offset-4 hover:opacity-80"
-          >
-            Ver propuesta 1 (horizontal)
-          </Link>
         </div>
       </main>
     </div>
   );
 }
-

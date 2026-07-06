@@ -77,18 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "VPC Non-Published Knowledge Tracker" },
-      { name: "description", content: "Register, edit and review non-published knowledge products developed within VPC/IDB." },
+      { title: "Lovable App" },
+      { name: "description", content: "Lovable Generated Project" },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "VPC Non-Published Knowledge Tracker" },
-      { property: "og:description", content: "Register, edit and review non-published knowledge products developed within VPC/IDB." },
+      { property: "og:title", content: "Lovable App" },
+      { property: "og:description", content: "Lovable Generated Project" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "VPC Non-Published Knowledge Tracker" },
-      { name: "twitter:description", content: "Register, edit and review non-published knowledge products developed within VPC/IDB." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3a0be2f0-1717-495f-b3cc-3f6f659754fd/id-preview-1e4b49cf--72512fcc-dda5-460e-885c-e0156b6446f0.lovable.app-1783374168836.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/3a0be2f0-1717-495f-b3cc-3f6f659754fd/id-preview-1e4b49cf--72512fcc-dda5-460e-885c-e0156b6446f0.lovable.app-1783374168836.png" },
     ],
     links: [
       {
