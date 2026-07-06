@@ -6,8 +6,6 @@ import {
   MessageSquareHeart,
   BookOpen,
   ArrowRight,
-  Upload,
-  Search,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -95,37 +93,6 @@ function ActionRow({
   );
 }
 
-function StepCard({
-  step,
-  icon: Icon,
-  title,
-  description,
-  children,
-}: {
-  step: string;
-  icon: React.ComponentType<{ className?: string }>;
-  title: string;
-  description: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <div className="mb-6 flex items-start gap-4">
-        <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#0b2a4a]/5">
-          <Icon className="h-6 w-6 text-[#0b2a4a]" />
-        </div>
-        <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0b2a4a]/70">
-            {step}
-          </p>
-          <h2 className="mt-1 text-lg font-bold text-slate-900 sm:text-xl">{title}</h2>
-          <p className="mt-1 text-sm text-slate-600">{description}</p>
-        </div>
-      </div>
-      <div className="mt-auto space-y-3">{children}</div>
-    </section>
-  );
-}
 
 function Index() {
   return (
