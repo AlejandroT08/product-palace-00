@@ -1,7 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { FilePlus2, FileEdit, LayoutDashboard, MessageSquareHeart, BookOpen } from "lucide-react";
-
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,23 +48,22 @@ function ActionCard({
   icon: Icon,
   title,
   description,
-  href,
   primary = false,
 }: {
   icon: React.ComponentType<{ className?: string }>;
   title: string;
   description: string;
-  href?: string;
   primary?: boolean;
 }) {
-  const className = `group flex w-full flex-col items-center gap-3 rounded-xl border p-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
-    primary
-      ? "border-[#0b2a4a] bg-[#0b2a4a] text-white"
-      : "border-slate-200 bg-white text-slate-800"
-  }`;
-
-  const content = (
-    <>
+  return (
+    <button
+      type="button"
+      className={`group flex w-full flex-col items-center gap-3 rounded-xl border p-6 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${
+        primary
+          ? "border-[#0b2a4a] bg-[#0b2a4a] text-white"
+          : "border-slate-200 bg-white text-slate-800"
+      }`}
+    >
       <div
         className={`grid h-12 w-12 place-items-center rounded-lg ${
           primary ? "bg-white/10" : "bg-slate-100"
@@ -80,25 +77,6 @@ function ActionCard({
           {description}
         </p>
       </div>
-    </>
-  );
-
-  if (href) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-      >
-        {content}
-      </a>
-    );
-  }
-
-  return (
-    <button type="button" className={className}>
-      {content}
     </button>
   );
 }
@@ -128,65 +106,7 @@ function Section({
   );
 }
 
-function DashboardToggle() {
-  const options = [
-    {
-      id: "v2" as const,
-      label: "New design (v2)",
-      url: "https://id-preview--72512fcc-dda5-460e-885c-e0156b6446f0.lovable.app/v2",
-    },
-    {
-      id: "current" as const,
-      label: "Current dashboard",
-      url: "https://product-palace-00.lovable.app",
-    },
-  ];
-  const [active, setActive] = useState<"v2" | "current">("v2");
-  const current = options.find((o) => o.id === active)!;
-
-  return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1">
-          {options.map((o) => (
-            <button
-              key={o.id}
-              type="button"
-              onClick={() => setActive(o.id)}
-              className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
-                active === o.id
-                  ? "bg-[#0b2a4a] text-white shadow-sm"
-                  : "text-slate-600 hover:text-[#0b2a4a]"
-              }`}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-        <a
-          href={current.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0b2a4a] underline underline-offset-4 hover:opacity-80"
-        >
-          <LayoutDashboard className="h-4 w-4" />
-          Open in new tab
-        </a>
-      </div>
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <iframe
-          key={current.id}
-          src={current.url}
-          title={current.label}
-          className="h-[70vh] w-full"
-        />
-      </div>
-    </div>
-  );
-}
-
 function Index() {
-
   return (
     <div className="min-h-screen bg-slate-50">
       <Header />
@@ -235,11 +155,16 @@ function Index() {
         <Section
           eyebrow="Step 2"
           title="Review the VPC repository"
-          description="Explore the products already uploaded to the VPC dashboard. Switch between the two dashboard designs to compare them."
+          description="Explore the products already uploaded to the VPC dashboard to see what knowledge has been captured across the division."
         >
-          <DashboardToggle />
+          <div className="grid gap-4 sm:grid-cols-1">
+            <ActionCard
+              icon={LayoutDashboard}
+              title="Power BI Dashboard"
+              description="View analytics and browse the repository of registered products"
+            />
+          </div>
         </Section>
-
 
         {/* Feedback — de-emphasized */}
         <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-5 py-4 text-center sm:flex-row sm:text-left">
