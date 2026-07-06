@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   FilePlus2,
   FileEdit,
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
+
 
 function Header() {
   return (
@@ -171,7 +172,18 @@ function Index() {
             Share feedback
           </button>
         </div>
+
+        {/* Cross-link to other proposal */}
+        <div className="mt-6 text-center">
+          <Link
+            to="/v1"
+            className="text-sm font-medium text-[#0b2a4a] underline underline-offset-4 hover:opacity-80"
+          >
+            Ver propuesta 1 (horizontal)
+          </Link>
+        </div>
       </main>
     </div>
   );
 }
+
