@@ -129,88 +129,78 @@ function StepCard({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white">
       <Header />
 
-      {/* Hero / description */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
-          <div>
-            <span className="inline-block rounded-full bg-[#0b2a4a]/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0b2a4a]">
-              VPC / IDB
-            </span>
-            <h2 className="mt-4 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
-              Register and explore VPC's non-published knowledge products
-            </h2>
-            <p className="mt-4 text-base text-slate-600 sm:text-lg">
-              A single place for VPC/IDB teams to <strong>upload</strong> the knowledge
-              products they are producing and to <strong>consult</strong> what already
-              exists in the divisional repository — even before it's formally published.
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div className="rounded-xl bg-white p-4 shadow-sm">
-              <Upload className="h-5 w-5 text-[#0b2a4a]" />
-              <p className="mt-3 text-sm font-semibold text-slate-900">Upload</p>
-              <p className="text-xs text-slate-500">Register your product</p>
-            </div>
-            <div className="rounded-xl bg-white p-4 shadow-sm">
-              <Search className="h-5 w-5 text-[#0b2a4a]" />
-              <p className="mt-3 text-sm font-semibold text-slate-900">Consult</p>
-              <p className="text-xs text-slate-500">Browse the repository</p>
-            </div>
-          </div>
+      <main className="mx-auto max-w-2xl px-6 py-10 sm:py-14">
+        <div className="text-center">
+          <span className="inline-block rounded-full bg-[#0b2a4a]/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#0b2a4a]">
+            VPC / IDB
+          </span>
+          <h2 className="mt-4 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
+            Upload and explore VPC knowledge products
+          </h2>
+          <p className="mx-auto mt-4 max-w-lg text-base text-slate-600 sm:text-lg">
+            This tool helps VPC/IDB teams <strong>register</strong> the knowledge products they are producing and <strong>consult</strong> what already exists in the divisional repository — even before it is formally published.
+          </p>
         </div>
-      </section>
 
-      <main className="mx-auto max-w-6xl px-6 py-10">
-        <div className="grid gap-6 lg:grid-cols-2">
-          <StepCard
-            step="Step 1"
-            icon={Upload}
-            title="Register knowledge products"
-            description="Add a new product to the tracker or update one you already registered."
-          >
-            <ActionRow
-              icon={FilePlus2}
-              title="New Knowledge Product"
-              description="Register a new knowledge product"
-              primary
-            />
-            <ActionRow
-              icon={FileEdit}
-              title="Edit Products"
-              description="Update or complete previously registered products"
-            />
-          </StepCard>
+        <div className="mt-12 space-y-6">
+          <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex items-center gap-4">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#0b2a4a] text-white">
+                <span className="text-lg font-bold">1</span>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 sm:text-xl">Register knowledge products</h3>
+                <p className="text-sm text-slate-600">
+                  Add a new product to the tracker or update one already registered.
+                </p>
+              </div>
+            </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <ActionRow
+                icon={FilePlus2}
+                title="New Knowledge Product"
+                description="Register a new knowledge product"
+                primary
+              />
+              <ActionRow
+                icon={FileEdit}
+                title="Edit Products"
+                description="Update or complete previously registered products"
+              />
+            </div>
+          </section>
 
-          <StepCard
-            step="Step 2"
-            icon={Search}
-            title="Review the VPC repository"
-            description="See the products already uploaded and captured across the division."
-          >
-            <ActionRow
-              icon={LayoutDashboard}
-              title="Power BI Dashboard"
-              description="View analytics and browse the repository"
-              primary
-            />
-          </StepCard>
+          <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
+            <div className="flex items-center gap-4">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#0b2a4a] text-white">
+                <span className="text-lg font-bold">2</span>
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 sm:text-xl">Review the VPC repository</h3>
+                <p className="text-sm text-slate-600">
+                  See the products already uploaded and captured across the division.
+                </p>
+              </div>
+            </div>
+            <div className="mt-6">
+              <ActionRow
+                icon={LayoutDashboard}
+                title="Power BI Dashboard"
+                description="View analytics and browse the repository"
+                primary
+              />
+            </div>
+          </section>
         </div>
 
         {/* Feedback — de-emphasized */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-5 py-4 text-center sm:flex-row sm:text-left">
-          <div className="flex items-center gap-3">
-            <MessageSquareHeart className="h-5 w-5 shrink-0 text-slate-500" />
-            <p className="text-sm text-slate-600">
-              Have suggestions to improve this tool? We'd love to hear from you.
-            </p>
-          </div>
-          <button
-            type="button"
-            className="text-sm font-semibold text-[#0b2a4a] underline underline-offset-4 hover:opacity-80"
-          >
+        <div className="mt-10 flex items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-5 py-4 text-sm text-slate-500">
+          <MessageSquareHeart className="h-4 w-4 shrink-0" />
+          <span>Have suggestions?</span>
+          <button type="button" className="font-semibold text-[#0b2a4a] underline underline-offset-4 hover:opacity-80">
             Share feedback
           </button>
         </div>
