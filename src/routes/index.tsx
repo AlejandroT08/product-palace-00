@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { FilePlus2, FileEdit, LayoutDashboard, MessageSquareHeart, BookOpen } from "lucide-react";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -126,7 +128,65 @@ function Section({
   );
 }
 
+function DashboardToggle() {
+  const options = [
+    {
+      id: "v2" as const,
+      label: "New design (v2)",
+      url: "https://id-preview--72512fcc-dda5-460e-885c-e0156b6446f0.lovable.app/v2",
+    },
+    {
+      id: "current" as const,
+      label: "Current dashboard",
+      url: "https://product-palace-00.lovable.app",
+    },
+  ];
+  const [active, setActive] = useState<"v2" | "current">("v2");
+  const current = options.find((o) => o.id === active)!;
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-1">
+          {options.map((o) => (
+            <button
+              key={o.id}
+              type="button"
+              onClick={() => setActive(o.id)}
+              className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${
+                active === o.id
+                  ? "bg-[#0b2a4a] text-white shadow-sm"
+                  : "text-slate-600 hover:text-[#0b2a4a]"
+              }`}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+        <a
+          href={current.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#0b2a4a] underline underline-offset-4 hover:opacity-80"
+        >
+          <LayoutDashboard className="h-4 w-4" />
+          Open in new tab
+        </a>
+      </div>
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <iframe
+          key={current.id}
+          src={current.url}
+          title={current.label}
+          className="h-[70vh] w-full"
+        />
+      </div>
+    </div>
+  );
+}
+
 function Index() {
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Header />
@@ -175,24 +235,11 @@ function Index() {
         <Section
           eyebrow="Step 2"
           title="Review the VPC repository"
-          description="Explore the products already uploaded to the VPC dashboard to see what knowledge has been captured across the division."
+          description="Explore the products already uploaded to the VPC dashboard. Switch between the two dashboard designs to compare them."
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <ActionCard
-              icon={LayoutDashboard}
-              title="Power BI Dashboard v2"
-              description="Try the new preview dashboard experience"
-              href="https://id-preview--72512fcc-dda5-460e-885c-e0156b6446f0.lovable.app/v2"
-              primary
-            />
-            <ActionCard
-              icon={LayoutDashboard}
-              title="Current Power BI Dashboard"
-              description="Open the currently published dashboard"
-              href="https://product-palace-00.lovable.app"
-            />
-          </div>
+          <DashboardToggle />
         </Section>
+
 
         {/* Feedback — de-emphasized */}
         <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-5 py-4 text-center sm:flex-row sm:text-left">
